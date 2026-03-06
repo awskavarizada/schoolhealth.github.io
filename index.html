@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إدارة مراجعي الصحة المدرسية</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;900&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pr:#0d6e8a;--prd:#0a5570;--prl:#e0f4f8;
+  --ac:#00c9a7;--ac2:#f59e0b;--dan:#ef4444;
+  --bg:#f0f7fa;--card:#fff;--txt:#1a2e35;--mt:#607d8b;
+  --bor:#cde8f0;--sw:480px;
+  --sh:0 4px 20px rgba(13,110,138,.10);--rad:14px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;overflow-x:hidden;}
+
+header{background:linear-gradient(135deg,var(--prd) 0%,var(--pr) 60%,#1a9ab8 100%);color:#fff;padding:0 28px;height:68px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:200;box-shadow:0 4px 18px rgba(13,110,138,.25);}
+.logo{display:flex;align-items:center;gap:12px;}
+.logo-icon{width:40px;height:40px;background:rgba(255,255,255,.18);border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:20px;}
+header h1{font-size:19px;font-weight:800;}
+header h1 span{display:block;font-size:11.5px;font-weight:400;opacity:.8;margin-top:1px;}
+.hdr-acts{display:flex;align-items:center;gap:8px;}
+
+.btn{border:none;border-radius:10px;cursor:pointer;font-family:'Cairo',sans-serif;font-weight:700;font-size:13.5px;transition:all .2s;display:inline-flex;align-items:center;gap:7px;padding:9px 17px;}
+.btn-pr{background:var(--ac);color:#fff;box-shadow:0 3px 12px rgba(0,201,167,.35);}
+.btn-pr:hover{background:#00b395;transform:translateY(-1px);}
+.btn-ol{background:rgba(255,255,255,.15);color:#fff;border:1.5px solid rgba(255,255,255,.4);backdrop-filter:blur(4px);}
+.btn-ol:hover{background:rgba(255,255,255,.25);}
+.btn-sec{background:#e2e8f0;color:#475569;}
+.btn-sec:hover{background:#cbd5e1;}
+.btn-sm{padding:6px 12px;font-size:12.5px;}
+.btn-full{width:100%;justify-content:center;}
+
+.app{display:flex;min-height:calc(100vh - 68px);}
+
+/* SIDEBAR */
+.sidebar{width:var(--sw);background:var(--card);border-left:1.5px solid var(--bor);display:flex;flex-direction:column;flex-shrink:0;box-shadow:-3px 0 16px rgba(13,110,138,.07);transition:width .3s;overflow:hidden;z-index:10;}
+.sidebar.off{width:0;border:none;}
+
+.sb-tabs{display:flex;border-bottom:2px solid var(--bor);background:var(--prl);flex-shrink:0;}
+.sb-tab{flex:1;padding:13px 8px;text-align:center;font-size:12.5px;font-weight:700;cursor:pointer;color:var(--mt);transition:all .2s;border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap;}
+.sb-tab.on{color:var(--pr);border-bottom-color:var(--pr);background:#fff;}
+
+.sb-body{overflow-y:auto;flex:1;display:flex;flex-direction:column;}
+.sb-panel{display:none;flex-direction:column;}
+.sb-panel.on{display:flex;}
+
+.sf{padding:16px;}
+.sf-title{font-size:14px;font-weight:800;color:var(--pr);display:flex;align-items:center;gap:8px;margin-bottom:14px;}
+.sec-lbl{font-size:10.5px;font-weight:800;color:var(--pr);text-transform:uppercase;letter-spacing:.6px;background:rgba(13,110,138,.1);padding:4px 10px;border-radius:6px;margin:12px 0 8px;display:flex;align-items:center;gap:5px;}
+
+.fg{margin-bottom:10px;}
+.fg label{display:block;font-size:11px;font-weight:700;color:var(--mt);margin-bottom:4px;text-transform:uppercase;letter-spacing:.4px;}
+.fc{width:100%;padding:8px 11px;border:1.5px solid var(--bor);border-radius:9px;font-family:'Cairo',sans-serif;font-size:13px;color:var(--txt);background:#fff;outline:none;transition:border-color .2s,box-shadow .2s;direction:rtl;}
+.fc:focus{border-color:var(--pr);box-shadow:0 0 0 3px rgba(13,110,138,.12);}
+select.fc{cursor:pointer;}
+
+.fr2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;}
+.fr2 .fg{margin-bottom:0;}
+
+/* radio */
+.rg{display:flex;gap:5px;flex-wrap:wrap;}
+.rb{display:flex;align-items:center;justify-content:center;gap:4px;padding:7px 9px;border:1.5px solid var(--bor);border-radius:9px;cursor:pointer;font-size:11.5px;font-weight:700;color:var(--mt);background:#fff;transition:all .18s;user-select:none;flex:1;}
+.rb input[type=radio]{display:none;}
+.rb.gov.on{border-color:var(--pr);background:var(--prl);color:var(--prd);}
+.rb.prv.on{border-color:#f59e0b;background:#fef3c7;color:#92400e;}
+.rb.mix.on{border-color:#8b5cf6;background:#ede9fe;color:#5b21b6;}
+.rb.boy.on{border-color:#2563eb;background:#dbeafe;color:#1e40af;}
+.rb.grl.on{border-color:#ec4899;background:#fce7f3;color:#9d174d;}
+.rb.tyes.on{border-color:#10b981;background:#d1fae5;color:#065f46;}
+.rb.tno.on{border-color:#ef4444;background:#fee2e2;color:#991b1b;}
+
+/* grade rows */
+.grade-box{display:none;flex-direction:column;gap:6px;margin-top:6px;}
+.grade-box.show{display:flex;}
+.grade-row{display:flex;align-items:center;gap:6px;background:var(--bg);border:1.5px solid var(--bor);border-radius:9px;padding:7px 10px;}
+.grade-row .gr-lbl{font-size:12px;font-weight:700;color:var(--prd);min-width:80px;white-space:nowrap;}
+.grade-row input{flex:1;padding:5px 6px;border:1.5px solid var(--bor);border-radius:7px;font-family:'Cairo',sans-serif;font-size:13px;text-align:center;outline:none;min-width:0;}
+.grade-row input:focus{border-color:var(--pr);}
+.grade-row .gr-sf{font-size:11px;color:var(--mt);white-space:nowrap;}
+.grade-total-row{background:var(--prl) !important;border-color:var(--pr) !important;}
+.grade-total-row .gr-lbl{color:var(--pr);}
+.grade-total-row input{background:transparent;border:none;color:var(--prd);font-weight:800;font-size:14px;}
+.grade-total-row .gr-sf{color:var(--pr);}
+/* mixed gender sub-inputs */
+.mix-cell{display:flex;align-items:center;gap:4px;flex:1;}
+.mix-cell .mix-lbl{font-size:11px;font-weight:700;white-space:nowrap;padding:2px 5px;border-radius:5px;}
+.mix-lbl.m{background:#dbeafe;color:#1e40af;}
+.mix-lbl.f{background:#fce7f3;color:#9d174d;}
+.mix-sep{font-size:12px;color:var(--mt);margin:0 1px;}
+.mix-row-tot{display:flex;align-items:center;gap:4px;margin-right:4px;}
+.mix-row-tot .gr-sf{color:var(--pr);font-weight:700;}
+.mix-row-tot input{background:transparent;border:none;color:var(--prd);font-weight:800;font-size:13px;width:48px;text-align:center;min-width:0;}
+/* grand total row mixed */
+.mix-grand{display:flex;align-items:center;gap:6px;flex:1;flex-wrap:wrap;}
+.mix-grand .mg-item{display:flex;align-items:center;gap:3px;}
+.mix-grand .mg-item input{background:transparent;border:none;color:var(--prd);font-weight:800;font-size:13px;width:46px;text-align:center;min-width:0;}
+.mix-grand .mg-sep{font-size:12px;color:var(--mt);}
+.mix-grand .mg-total input{color:var(--pr);font-size:14px;font-weight:900;width:52px;}
+
+/* school list */
+.sb-list{padding:14px;}
+.list-ttl{font-size:12.5px;color:var(--mt);font-weight:700;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;}
+.sch-cnt{background:var(--prl);color:var(--pr);font-weight:800;font-size:12px;padding:2px 9px;border-radius:20px;}
+
+.sch-item{background:var(--card);border:1.5px solid var(--bor);border-radius:13px;padding:12px 13px;margin-bottom:10px;box-shadow:0 2px 8px rgba(13,110,138,.06);transition:box-shadow .2s;animation:fdin .25s ease;}
+.sch-item:hover{box-shadow:0 4px 16px rgba(13,110,138,.13);}
+.sch-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:6px;}
+.sch-name{font-size:14px;font-weight:800;color:var(--txt);}
+.badges{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:7px;}
+.badge{font-size:10.5px;padding:2px 9px;border-radius:20px;font-weight:700;}
+.b-ro{background:#fce7f3;color:#9d174d;}.b-ab{background:#d1fae5;color:#065f46;}
+.b-mt{background:#dbeafe;color:#1e40af;}.b-ed{background:#ede9fe;color:#5b21b6;}
+.b-th{background:#fef3c7;color:#92400e;}.b-gov{background:var(--prl);color:var(--prd);}
+.b-prv{background:#fef3c7;color:#92400e;}.b-mix{background:#ede9fe;color:#5b21b6;}
+.b-boy{background:#dbeafe;color:#1e40af;}.b-grl{background:#fce7f3;color:#9d174d;}
+.b-tyes{background:#d1fae5;color:#065f46;}.b-tno{background:#fee2e2;color:#991b1b;}
+
+.sch-contacts{border-top:1px dashed var(--bor);padding-top:8px;margin-top:4px;display:flex;flex-direction:column;gap:5px;}
+.ct-row{display:flex;align-items:center;gap:6px;font-size:11.5px;}
+.ct-ico{font-size:13px;}
+.ct-lbl{font-weight:700;color:var(--txt);min-width:75px;}
+.ct-nm{color:var(--mt);flex:1;}
+.ct-ph{color:var(--pr);font-weight:700;font-size:11.5px;direction:ltr;unicode-bidi:embed;}
+
+.grade-summary{border-top:1px dashed var(--bor);padding-top:7px;margin-top:6px;display:flex;flex-wrap:wrap;gap:5px;}
+.gpill{background:var(--bg);border:1px solid var(--bor);border-radius:7px;padding:3px 9px;font-size:11px;color:var(--mt);font-weight:600;}
+.gpill b{color:var(--prd);}
+.gpill.tot{background:var(--prl);border-color:var(--pr);color:var(--pr);}
+
+.ib{background:none;border:none;cursor:pointer;width:27px;height:27px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;transition:all .15s;}
+.ib.del:hover{background:#fee2e2;}
+
+/* MAIN */
+.main{flex:1;padding:26px 26px 48px;overflow:auto;min-width:0;}
+.stats-bar{display:flex;gap:14px;margin-bottom:22px;flex-wrap:wrap;}
+.stat{background:var(--card);border-radius:var(--rad);padding:15px 20px;display:flex;align-items:center;gap:13px;box-shadow:var(--sh);flex:1;min-width:140px;border-bottom:3px solid transparent;transition:transform .2s;}
+.stat:hover{transform:translateY(-2px);}
+.stat:nth-child(1){border-color:var(--pr);}
+.stat:nth-child(2){border-color:var(--ac);}
+.stat:nth-child(3){border-color:var(--ac2);}
+.stat:nth-child(4){border-color:#8b5cf6;}
+.stat-ico{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0;}
+.stat:nth-child(1) .stat-ico{background:var(--prl);}
+.stat:nth-child(2) .stat-ico{background:#d1faf3;}
+.stat:nth-child(3) .stat-ico{background:#fef3c7;}
+.stat:nth-child(4) .stat-ico{background:#ede9fe;}
+.stat-val{font-size:23px;font-weight:800;line-height:1;}
+.stat-lbl{font-size:11.5px;color:var(--mt);font-weight:500;margin-top:2px;}
+
+.toolbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px;}
+.tb-r{display:flex;align-items:center;gap:8px;}
+.search-box{position:relative;}
+.search-box input{padding:9px 14px 9px 36px;border:1.5px solid var(--bor);border-radius:10px;font-family:'Cairo',sans-serif;font-size:14px;color:var(--txt);background:var(--card);outline:none;width:230px;transition:border-color .2s;direction:rtl;}
+.search-box input:focus{border-color:var(--pr);}
+.s-ico{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--mt);font-size:16px;pointer-events:none;}
+
+.tbl-card{background:var(--card);border-radius:var(--rad);box-shadow:var(--sh);overflow:hidden;}
+.tbl-wrap{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:880px;}
+thead tr{background:linear-gradient(90deg,var(--prd),var(--pr));color:#fff;}
+thead th{padding:13px 11px;text-align:center;font-weight:700;font-size:12.5px;white-space:nowrap;}
+tbody tr{border-bottom:1px solid #f0f7fa;transition:background .15s;}
+tbody tr:hover{background:#f5fbfd;}
+tbody tr:last-child{border-bottom:none;}
+tbody td{padding:10px 11px;text-align:center;vertical-align:middle;}
+.seq-b{background:var(--prl);color:var(--pr);font-weight:800;font-size:13px;width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;}
+.type-b{font-size:11px;padding:2px 9px;border-radius:20px;font-weight:700;display:inline-block;}
+.t-ro{background:#fce7f3;color:#9d174d;}.t-ab{background:#d1fae5;color:#065f46;}
+.t-mt{background:#dbeafe;color:#1e40af;}.t-ed{background:#ede9fe;color:#5b21b6;}
+.t-th{background:#fef3c7;color:#92400e;}.t-df{background:#f1f5f9;color:#475569;}
+.ic{position:relative;display:inline-block;min-width:128px;}
+.ic select{padding:5px 7px 5px 24px;border:1.5px solid #e2e8f0;border-radius:8px;background:#f8fafc;font-family:'Cairo',sans-serif;font-size:12px;color:var(--txt);cursor:pointer;outline:none;width:100%;appearance:none;-webkit-appearance:none;direction:rtl;transition:border-color .2s;}
+.ic select:focus{border-color:var(--pr);background:#fff;}
+.ic::after{content:'▾';position:absolute;left:6px;top:50%;transform:translateY(-50%);color:var(--mt);font-size:11px;pointer-events:none;}
+.acts{display:flex;justify-content:center;gap:5px;}
+.ab{width:28px;height:28px;border:none;border-radius:7px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:14px;transition:all .15s;}
+.ab:hover{transform:scale(1.1);}
+.ab.ed{background:#dbeafe;color:#2563eb;}.ab.ed:hover{background:#bfdbfe;}
+.ab.dl{background:#fee2e2;color:var(--dan);}.ab.dl:hover{background:#fecaca;}
+.empty{text-align:center;padding:55px 20px;color:var(--mt);}
+.empty .ei{font-size:48px;margin-bottom:10px;opacity:.5;}
+.tbl-foot{padding:11px 16px;border-top:1.5px solid var(--bor);font-size:12.5px;color:var(--mt);display:flex;align-items:center;justify-content:space-between;}
+
+/* MODAL */
+.modal-ov{position:fixed;inset:0;background:rgba(10,30,40,.55);backdrop-filter:blur(4px);z-index:1000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s;}
+.modal-ov.on{opacity:1;pointer-events:auto;}
+.modal{background:var(--card);border-radius:18px;width:680px;max-width:95vw;max-height:90vh;overflow-y:auto;box-shadow:0 24px 60px rgba(0,0,0,.25);transform:scale(.9) translateY(20px);transition:transform .25s;direction:rtl;}
+.modal-ov.on .modal{transform:scale(1) translateY(0);}
+.mhd{background:linear-gradient(135deg,var(--prd),var(--pr));color:#fff;padding:19px 22px;border-radius:18px 18px 0 0;display:flex;align-items:center;justify-content:space-between;}
+.mhd h3{font-size:17px;font-weight:800;}
+.m-close{background:rgba(255,255,255,.2);border:none;color:#fff;font-size:19px;width:32px;height:32px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s;}
+.m-close:hover{background:rgba(255,255,255,.35);}
+.m-body{padding:22px;}
+.m-foot{padding:14px 22px;border-top:1.5px solid var(--bor);display:flex;justify-content:flex-start;gap:10px;}
+.fg2{display:grid;grid-template-columns:1fr 1fr;gap:15px;}
+.fg2 .full{grid-column:span 2;}
+.fg2 .fg{margin-bottom:0;}
+.m-body .fg{margin-bottom:15px;}
+
+/* combo */
+.cw{position:relative;}
+.cw .fc{padding-left:38px;}
+.ct{position:absolute;left:0;top:0;bottom:0;width:38px;background:none;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--mt);font-size:14px;transition:background .2s;border-radius:0 9px 9px 0;}
+.ct:hover{background:var(--bor);}
+.cd{position:absolute;top:calc(100% + 4px);right:0;left:0;background:#fff;border:1.5px solid var(--pr);border-radius:10px;max-height:200px;overflow-y:auto;z-index:500;box-shadow:0 8px 24px rgba(0,0,0,.12);display:none;}
+.cd.on{display:block;}
+.co{padding:9px 13px;cursor:pointer;font-size:13.5px;transition:background .15s;display:flex;justify-content:space-between;align-items:center;}
+.co:hover{background:var(--prl);color:var(--prd);}
+.ro{background:none;border:none;color:#94a3b8;cursor:pointer;font-size:13px;padding:2px 5px;border-radius:4px;display:none;}
+.co:hover .ro{display:inline;}.ro:hover{color:var(--dan);background:#fee2e2;}
+.cn{padding:9px 13px;font-size:13px;color:var(--pr);cursor:pointer;border-top:1px solid var(--bor);font-weight:700;display:flex;align-items:center;gap:5px;}
+.cn:hover{background:var(--prl);}
+
+@keyframes fdin{from{opacity:0;transform:translateX(8px)}to{opacity:1;transform:translateX(0)}}
+@keyframes rin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.ranim{animation:rin .2s ease;}
+::-webkit-scrollbar{width:5px;height:5px;}
+::-webkit-scrollbar-thumb{background:#b0cdd8;border-radius:4px;}
+::-webkit-scrollbar-thumb:hover{background:var(--pr);}
+
+/* ══ STATS MODAL ══════════════════════════════════════ */
+.sm{width:920px;max-width:97vw;}
+.sm .m-body{padding:20px 22px;}
+
+/* filter bar */
+.sf-bar{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;background:var(--prl);border:1.5px solid var(--bor);border-radius:12px;padding:14px 16px;margin-bottom:20px;}
+.sf-bar .fg{margin-bottom:0;flex:1;min-width:140px;}
+.sf-bar .fg label{font-size:11px;font-weight:700;color:var(--mt);margin-bottom:4px;display:block;text-transform:uppercase;letter-spacing:.4px;}
+.sf-bar .fc{padding:8px 10px;font-size:13px;}
+.sf-bar .btn{align-self:flex-end;flex-shrink:0;}
+
+/* summary pills */
+.st-pills{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px;}
+.st-pill{background:var(--card);border:1.5px solid var(--bor);border-radius:12px;padding:12px 18px;flex:1;min-width:120px;text-align:center;box-shadow:var(--sh);}
+.st-pill .sp-val{font-size:26px;font-weight:900;line-height:1;margin-bottom:3px;}
+.st-pill .sp-lbl{font-size:11.5px;color:var(--mt);font-weight:600;}
+.st-pill:nth-child(1) .sp-val{color:var(--pr);}
+.st-pill:nth-child(2) .sp-val{color:#10b981;}
+.st-pill:nth-child(3) .sp-val{color:var(--ac2);}
+.st-pill:nth-child(4) .sp-val{color:#8b5cf6;}
+
+/* chart sections */
+.st-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px;}
+.st-grid.full{grid-template-columns:1fr;}
+.ch-card{background:var(--card);border:1.5px solid var(--bor);border-radius:12px;padding:16px;box-shadow:var(--sh);}
+.ch-title{font-size:13px;font-weight:800;color:var(--pr);margin-bottom:14px;display:flex;align-items:center;gap:7px;border-bottom:1.5px solid var(--bor);padding-bottom:10px;}
+
+/* bar chart */
+.bar-list{display:flex;flex-direction:column;gap:9px;}
+.bar-item{display:flex;align-items:center;gap:8px;}
+.bar-item .bi-lbl{font-size:12px;font-weight:600;color:var(--txt);min-width:120px;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.bar-item .bi-track{flex:1;height:22px;background:#f0f7fa;border-radius:6px;overflow:hidden;position:relative;}
+.bar-item .bi-fill{height:100%;border-radius:6px;transition:width .6s cubic-bezier(.4,0,.2,1);display:flex;align-items:center;justify-content:flex-end;padding-left:7px;min-width:24px;}
+.bar-item .bi-fill span{font-size:11px;font-weight:800;color:#fff;white-space:nowrap;}
+.bar-item .bi-count{font-size:12px;font-weight:800;color:var(--pr);min-width:28px;text-align:left;}
+
+/* donut (CSS) */
+.donut-wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap;}
+.donut{width:120px;height:120px;border-radius:50%;flex-shrink:0;position:relative;}
+.donut-legend{flex:1;display:flex;flex-direction:column;gap:7px;}
+.dl-item{display:flex;align-items:center;gap:8px;font-size:12px;}
+.dl-dot{width:11px;height:11px;border-radius:3px;flex-shrink:0;}
+.dl-lbl{color:var(--txt);font-weight:600;flex:1;}
+.dl-val{font-weight:800;color:var(--prd);}
+.dl-pct{font-size:11px;color:var(--mt);}
+
+/* monthly line chart */
+.line-chart{width:100%;height:140px;position:relative;margin-top:8px;}
+.lc-bars{display:flex;align-items:flex-end;gap:4px;height:110px;border-bottom:2px solid var(--bor);}
+.lc-bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;}
+.lc-bar{width:100%;border-radius:5px 5px 0 0;transition:height .5s ease;min-height:2px;cursor:pointer;position:relative;}
+.lc-bar:hover::after{content:attr(data-tip);position:absolute;top:-28px;left:50%;transform:translateX(-50%);background:var(--prd);color:#fff;font-size:11px;padding:3px 7px;border-radius:5px;white-space:nowrap;pointer-events:none;z-index:10;}
+.lc-lbl{font-size:10px;color:var(--mt);font-weight:600;text-align:center;}
+.no-data{text-align:center;padding:28px;color:var(--mt);font-size:13px;opacity:.7;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">🏥</div>
+    <h1>الصحة المدرسية <span>نظام إدارة سجلات المراجعين</span></h1>
+  </div>
+  <div class="hdr-acts">
+    <button class="btn btn-ol" onclick="toggleSB()">🏫 إدارة المدارس</button>
+    <button class="btn btn-ol" onclick="openStats()">📊 الإحصائيات</button>
+    <button class="btn btn-pr" onclick="openAdd()">＋ إضافة مراجع</button>
+  </div>
+</header>
+
+<div class="app">
+
+  <!-- ══════════ SIDEBAR ══════════ -->
+  <aside class="sidebar" id="sb">
+    <div class="sb-tabs">
+      <div class="sb-tab on" id="tab-btn-add" onclick="showTab('add')">➕ إضافة مدرسة</div>
+      <div class="sb-tab" id="tab-btn-list" onclick="showTab('list')">
+        📋 قائمة المدارس &nbsp;<span id="sb-cnt" style="background:var(--pr);color:#fff;font-size:11px;padding:1px 7px;border-radius:20px;">0</span>
+      </div>
+    </div>
+
+    <div class="sb-body">
+
+      <!-- ─ TAB: ADD ─ -->
+      <div class="sb-panel on" id="tab-add">
+        <div class="sf">
+          <div class="sf-title">🏫 بيانات المدرسة الجديدة</div>
+
+          <div class="fg">
+            <label>اسم المدرسة *</label>
+            <input type="text" class="fc" id="sName" placeholder="الاسم الكامل للمدرسة">
+          </div>
+
+          <!-- نوع + صفة -->
+          <div class="sec-lbl">📌 تصنيف المدرسة</div>
+          <div class="fr2">
+            <div class="fg">
+              <label>نوع المدرسة *</label>
+              <select class="fc" id="sType" onchange="onTypeChg()">
+                <option value="">-- اختر --</option>
+                <option>روضة</option>
+                <option>ابتدائية</option>
+                <option>متوسطة</option>
+                <option>اعدادية</option>
+                <option>ثانوية</option>
+              </select>
+            </div>
+            <div class="fg">
+              <label>صفة المدرسة</label>
+              <div class="rg" id="rg-affil">
+                <label class="rb gov on" onclick="pickR('affil','gov',this)"><input type="radio" name="affil">🏛 حكومي</label>
+                <label class="rb prv"   onclick="pickR('affil','prv',this)"><input type="radio" name="affil">🏢 أهلي</label>
+              </div>
+            </div>
+          </div>
+
+          <!-- جنس + تدريب -->
+          <div class="fr2">
+            <div class="fg">
+              <label>جنس الطلبة</label>
+              <div class="rg" id="rg-gender">
+                <label class="rb mix on" onclick="pickR('gender','mix',this)"><input type="radio" name="gender">⚧ مختلطة</label>
+                <label class="rb boy"   onclick="pickR('gender','boy',this)"><input type="radio" name="gender">♂ بنين</label>
+                <label class="rb grl"   onclick="pickR('gender','grl',this)"><input type="radio" name="gender">♀ بنات</label>
+              </div>
+            </div>
+            <div class="fg">
+              <label>حالة التدريب</label>
+              <div class="rg" id="rg-trained">
+                <label class="rb tyes on" onclick="pickR('trained','tyes',this)"><input type="radio" name="trained">✅ مدرب</label>
+                <label class="rb tno"    onclick="pickR('trained','tno',this)"><input type="radio" name="trained">❌ غير مدرب</label>
+              </div>
+            </div>
+          </div>
+
+          <!-- مدير المدرسة -->
+          <div class="sec-lbl">👤 مدير المدرسة</div>
+          <div class="fr2">
+            <div class="fg">
+              <label>اسم المدير</label>
+              <input type="text" class="fc" id="sPrincipal" placeholder="الاسم الكامل">
+            </div>
+            <div class="fg">
+              <label>رقم الهاتف</label>
+              <input type="tel" class="fc" id="sPrPhone" placeholder="07X-XXXXXXX" dir="ltr" style="text-align:right">
+            </div>
+          </div>
+
+          <!-- المنسق الصحي -->
+          <div class="sec-lbl">🩺 المنسق الصحي</div>
+          <div class="fr2">
+            <div class="fg">
+              <label>اسم المنسق</label>
+              <input type="text" class="fc" id="sCoord" placeholder="الاسم الكامل">
+            </div>
+            <div class="fg">
+              <label>رقم الهاتف</label>
+              <input type="tel" class="fc" id="sCoPhone" placeholder="07X-XXXXXXX" dir="ltr" style="text-align:right">
+            </div>
+          </div>
+
+          <!-- أعداد الطلبة -->
+          <div class="sec-lbl">👥 أعداد الطلبة</div>
+
+          <div class="fg" id="box-single">
+            <label>إجمالي عدد الطلبة</label>
+            <input type="number" class="fc" id="sTot" placeholder="أدخل العدد الإجمالي" min="0" style="text-align:center">
+          </div>
+
+          <div class="grade-box" id="box-grades">
+            <!-- filled dynamically by renderGradeRows() -->
+          </div>
+
+          <button class="btn btn-pr btn-full" style="margin-top:14px" onclick="addSchool()">💾 حفظ بيانات المدرسة</button>
+        </div>
+      </div>
+
+      <!-- ─ TAB: LIST ─ -->
+      <div class="sb-panel" id="tab-list">
+        <div class="sb-list">
+          <div class="list-ttl">المدارس المسجلة <span class="sch-cnt" id="sch-cnt-lbl">0</span></div>
+          <div id="schList"></div>
+        </div>
+      </div>
+
+    </div><!-- sb-body -->
+  </aside>
+
+  <!-- ══════════ MAIN ══════════ -->
+  <main class="main">
+    <div class="stats-bar">
+      <div class="stat"><div class="stat-ico">👥</div><div><div class="stat-val" id="stTot">0</div><div class="stat-lbl">إجمالي المراجعين</div></div></div>
+      <div class="stat"><div class="stat-ico">🏫</div><div><div class="stat-val" id="stSch">0</div><div class="stat-lbl">مدرسة مسجلة</div></div></div>
+      <div class="stat"><div class="stat-ico">👨‍⚕️</div><div><div class="stat-val" id="stDoc">0</div><div class="stat-lbl">طبيب معالج</div></div></div>
+      <div class="stat"><div class="stat-ico">🎓</div><div><div class="stat-val" id="stStd">0</div><div class="stat-lbl">إجمالي الطلبة</div></div></div>
+    </div>
+
+    <div class="toolbar">
+      <div style="font-size:15px;font-weight:800;color:var(--pr)">📋 سجل المراجعين</div>
+      <div class="tb-r">
+        <div class="search-box">
+          <span class="s-ico">🔍</span>
+          <input type="text" id="searchQ" placeholder="بحث بالاسم أو المدرسة..." oninput="renderTable()">
+        </div>
+        <button class="btn btn-sec btn-sm" onclick="exportCSV()">⬇ تصدير CSV</button>
+      </div>
+    </div>
+
+    <div class="tbl-card">
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:46px">ت</th>
+              <th>اسم الطالب</th>
+              <th>المدرسة</th>
+              <th>النوع</th>
+              <th>التشخيص</th>
+              <th>العلاج</th>
+              <th>الطبيب المعالج</th>
+              <th style="width:80px">إجراءات</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+      <div class="tbl-foot">
+        <span id="tblCnt">لا توجد سجلات</span>
+        <span style="color:var(--pr);font-weight:700;font-size:12px">نظام الصحة المدرسية</span>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ══════════ MODAL ══════════ -->
+<div class="modal-ov" id="mOv" onclick="closeOut(event)">
+  <div class="modal">
+    <div class="mhd">
+      <h3 id="mTitle">➕ إضافة مراجع جديد</h3>
+      <button class="m-close" onclick="closeM()">✕</button>
+    </div>
+    <div class="m-body">
+      <div class="fg2">
+        <div class="fg full">
+          <label>اسم الطالب *</label>
+          <input type="text" class="fc" id="fName" placeholder="الاسم الكامل للطالب">
+        </div>
+        <div class="fg">
+          <label>المدرسة *</label>
+          <select class="fc" id="fSch" onchange="autoType()">
+            <option value="">-- اختر المدرسة --</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label>نوع المدرسة</label>
+          <input type="text" class="fc" id="fType" readonly placeholder="يُملأ تلقائياً" style="background:#f1f5f9;color:var(--mt)">
+        </div>
+        <div class="fg">
+          <label>تاريخ المراجعة *</label>
+          <input type="date" class="fc" id="fDate">
+        </div>
+        <div class="fg">
+          <label>التشخيص *</label>
+          <div class="cw">
+            <input type="text" class="fc" id="fDiag" placeholder="اختر أو اكتب تشخيصاً" autocomplete="off" oninput="filtC('diag')" onfocus="openC('diag')">
+            <button class="ct" type="button" onclick="togC('diag')">▾</button>
+            <div class="cd" id="cd-diag"></div>
+          </div>
+        </div>
+        <div class="fg full">
+          <label>العلاج *</label>
+          <div class="cw">
+            <input type="text" class="fc" id="fTreat" placeholder="اختر أو اكتب علاجاً" autocomplete="off" oninput="filtC('treat')" onfocus="openC('treat')">
+            <button class="ct" type="button" onclick="togC('treat')">▾</button>
+            <div class="cd" id="cd-treat"></div>
+          </div>
+        </div>
+        <div class="fg full">
+          <label>الطبيب المعالج *</label>
+          <div class="cw">
+            <input type="text" class="fc" id="fDoc" placeholder="اختر أو اكتب اسم الطبيب" autocomplete="off" oninput="filtC('doc')" onfocus="openC('doc')">
+            <button class="ct" type="button" onclick="togC('doc')">▾</button>
+            <div class="cd" id="cd-doc"></div>
+          </div>
+        </div>
+        <div class="fg full">
+          <label>ملاحظات</label>
+          <textarea class="fc" id="fNotes" rows="2" placeholder="ملاحظات إضافية اختيارية..."></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="m-foot">
+      <button class="btn btn-pr" onclick="saveRec()">💾 حفظ السجل</button>
+      <button class="btn btn-sec" onclick="closeM()">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ STATS MODAL ══════════ -->
+<div class="modal-ov" id="stOv" onclick="closeStOut(event)">
+  <div class="modal sm">
+    <div class="mhd">
+      <h3>📊 الإحصائيات والتقارير</h3>
+      <button class="m-close" onclick="closeSt()">✕</button>
+    </div>
+    <div class="m-body">
+
+      <!-- filter bar -->
+      <div class="sf-bar">
+        <div class="fg">
+          <label>من تاريخ</label>
+          <input type="date" class="fc" id="stFrom">
+        </div>
+        <div class="fg">
+          <label>إلى تاريخ</label>
+          <input type="date" class="fc" id="stTo">
+        </div>
+        <div class="fg">
+          <label>نوع المدرسة</label>
+          <select class="fc" id="stSchType">
+            <option value="">الكل</option>
+            <option>روضة</option><option>ابتدائية</option>
+            <option>متوسطة</option><option>اعدادية</option><option>ثانوية</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label>المدرسة</label>
+          <select class="fc" id="stSchName"><option value="">الكل</option></select>
+        </div>
+        <button class="btn btn-pr" onclick="renderStats()">🔍 تحديث</button>
+        <button class="btn btn-sec" onclick="resetStFilter()">↺ إعادة</button>
+      </div>
+
+      <!-- summary pills -->
+      <div class="st-pills">
+        <div class="st-pill"><div class="sp-val" id="sp1">0</div><div class="sp-lbl">إجمالي المراجعين</div></div>
+        <div class="st-pill"><div class="sp-val" id="sp2">0</div><div class="sp-lbl">أنواع الأمراض</div></div>
+        <div class="st-pill"><div class="sp-val" id="sp3">0</div><div class="sp-lbl">مدارس ظهرت</div></div>
+        <div class="st-pill"><div class="sp-val" id="sp4">0</div><div class="sp-lbl">أطباء عاملون</div></div>
+      </div>
+
+      <!-- charts row 1 -->
+      <div class="st-grid">
+        <div class="ch-card">
+          <div class="ch-title">🦠 أكثر الأمراض شيوعاً</div>
+          <div class="bar-list" id="ch-diag"></div>
+        </div>
+        <div class="ch-card">
+          <div class="ch-title">🏫 المراجعون حسب نوع المدرسة</div>
+          <div class="bar-list" id="ch-type"></div>
+        </div>
+      </div>
+
+      <!-- charts row 2 -->
+      <div class="st-grid">
+        <div class="ch-card">
+          <div class="ch-title">👨‍⚕️ توزيع الأطباء المعالجين</div>
+          <div class="bar-list" id="ch-doc"></div>
+        </div>
+        <div class="ch-card">
+          <div class="ch-title">💊 أكثر العلاجات استخداماً</div>
+          <div class="bar-list" id="ch-treat"></div>
+        </div>
+      </div>
+
+      <!-- monthly chart -->
+      <div class="ch-card" style="margin-bottom:4px">
+        <div class="ch-title">📅 المراجعون شهرياً خلال الفترة المحددة</div>
+        <div class="line-chart">
+          <div class="lc-bars" id="ch-monthly"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+/* ══ DATA ══════════════════════════════════════════════ */
+let schools=[
+  {id:1,name:'مدرسة الزهراء الابتدائية',type:'ابتدائية',affil:'حكومي',gender:'بنات',trained:'مدرب',isMix:false,
+   principal:'أحمد رشيد',prPhone:'07701234567',coord:'سلمى ناصر',coPhone:'07709876543',
+   total:320,grades:{g1:55,g2:54,g3:53,g4:54,g5:52,g6:52}},
+  {id:2,name:'مدرسة الفارابي المتوسطة',type:'متوسطة',affil:'حكومي',gender:'مختلطة',trained:'مدرب',isMix:true,
+   principal:'كريم عبد الله',prPhone:'07721234567',coord:'ليلى حسين',coPhone:'07729876543',
+   total:285,grades:{g1m:52,g1f:46,g1:98,g2m:48,g2f:44,g2:92,g3m:50,g3f:45,g3:95,totM:150,totF:135}},
+  {id:3,name:'ثانوية النهضة',type:'ثانوية',affil:'أهلي',gender:'مختلطة',trained:'غير مدرب',isMix:true,
+   principal:'هدى المنصور',prPhone:'07741234567',coord:'عمر الراشد',coPhone:'07749876543',
+   total:420,grades:{g1m:38,g1f:35,g1:73,g2m:37,g2f:34,g2:71,g3m:36,g3f:33,g3:69,g4m:35,g4f:32,g4:67,g5m:34,g5f:31,g5:65,g6m:33,g6f:42,g6:75,totM:213,totF:207}},
+];
+let opts={
+  diag:['التهاب اللوزتين','حساسية الأنف','التهاب العيون','كسر عظم','نزلة برد','ضغط الدم','السكري','أنيميا','صداع متكرر','التهاب الأذن','حمى'],
+  treat:['مضاد حيوي','مسكن ألم','قطرة عين','جبيرة طبية','شراب برد','أقراص ضغط','حقن أنسولين','حديد وفيتامينات','مسكن صداع','قطرة أذن','خافض حرارة'],
+  doc:['د. أحمد السعيد','د. ليلى الحسن','د. محمد علي','د. سارة النجار','د. عمر المنصور','د. هدى الراشد'],
+};
+let records=[
+  {id:1,studentName:'علي حسن محمد',school:'مدرسة الزهراء الابتدائية',schoolType:'ابتدائية',diagnosis:'التهاب اللوزتين',treatment:'مضاد حيوي',doctor:'د. أحمد السعيد',notes:'',date:'2025-01-10'},
+  {id:2,studentName:'فاطمة عبد الله',school:'مدرسة الفارابي المتوسطة',schoolType:'متوسطة',diagnosis:'حساسية الأنف',treatment:'مسكن ألم',doctor:'د. ليلى الحسن',notes:'',date:'2025-01-15'},
+  {id:3,studentName:'محمد كاظم',school:'ثانوية النهضة',schoolType:'ثانوية',diagnosis:'صداع متكرر',treatment:'مسكن صداع',doctor:'د. محمد علي',notes:'',date:'2025-02-03'},
+  {id:4,studentName:'زينب علي',school:'مدرسة الزهراء الابتدائية',schoolType:'ابتدائية',diagnosis:'التهاب الأذن',treatment:'قطرة أذن',doctor:'د. أحمد السعيد',notes:'',date:'2025-02-18'},
+  {id:5,studentName:'حسين جواد',school:'مدرسة الفارابي المتوسطة',schoolType:'متوسطة',diagnosis:'التهاب اللوزتين',treatment:'مضاد حيوي',doctor:'د. ليلى الحسن',notes:'',date:'2025-03-05'},
+  {id:6,studentName:'سارة طه',school:'ثانوية النهضة',schoolType:'ثانوية',diagnosis:'أنيميا',treatment:'حديد وفيتامينات',doctor:'د. سارة النجار',notes:'',date:'2025-03-20'},
+  {id:7,studentName:'عمر راضي',school:'مدرسة الزهراء الابتدائية',schoolType:'ابتدائية',diagnosis:'حساسية الأنف',treatment:'مسكن ألم',doctor:'د. أحمد السعيد',notes:'',date:'2025-04-07'},
+  {id:8,studentName:'نور هاشم',school:'مدرسة الفارابي المتوسطة',schoolType:'متوسطة',diagnosis:'حمى',treatment:'خافض حرارة',doctor:'د. عمر المنصور',notes:'',date:'2025-04-22'},
+];
+let nid=9,editId=null,curDD=null;
+
+/* ══ RADIO ════════════════════════════════════════════ */
+const RS={affil:'gov',gender:'mix',trained:'tyes'};
+function pickR(grp,val,el){
+  RS[grp]=val;
+  el.closest('.rg').querySelectorAll('.rb').forEach(r=>r.classList.remove('on'));
+  el.classList.add('on');
+  if(grp==='gender') renderGradeRows(); // re-render grade inputs on gender change
+}
+function getRLabel(grp){
+  const m={
+    affil:{gov:'حكومي',prv:'أهلي'},
+    gender:{mix:'مختلطة',boy:'بنين',grl:'بنات'},
+    trained:{tyes:'مدرب',tno:'غير مدرب'},
+  };
+  return m[grp][RS[grp]]||'';
+}
+
+/* ══ SCHOOL TYPE CHANGE ══════════════════════════════ */
+function onTypeChg(){
+  const t=document.getElementById('sType').value;
+  const isGrd=(t!==''&&t!=='روضة');
+  document.getElementById('box-single').style.display=isGrd?'none':'';
+  const gb=document.getElementById('box-grades');
+  gb.classList.toggle('show',isGrd);
+  if(isGrd) renderGradeRows();
+}
+
+/* ══ GRADE CONFIG PER TYPE ════════════════════════════ */
+const GRD_CFG={
+  ابتدائية:['الصف الأول','الصف الثاني','الصف الثالث','الصف الرابع','الصف الخامس','الصف السادس'],
+  متوسطة:  ['الصف الأول','الصف الثاني','الصف الثالث'],
+  اعدادية: ['الصف الأول','الصف الثاني','الصف الثالث'],
+  ثانوية:  ['الصف الأول','الصف الثاني','الصف الثالث','الصف الرابع','الصف الخامس','الصف السادس'],
+};
+function getGrdCount(){
+  const t=document.getElementById('sType').value;
+  return (GRD_CFG[t]||[]).length;
+}
+function getGrdLabels(){
+  const t=document.getElementById('sType').value;
+  return GRD_CFG[t]||[];
+}
+
+/* ══ RENDER GRADE ROWS (dynamic based on type+gender) ═ */
+function renderGradeRows(){
+  const gb=document.getElementById('box-grades');
+  if(!gb.classList.contains('show'))return;
+  const labels=getGrdLabels();
+  const cnt=labels.length;
+  const isMix=(RS.gender==='mix');
+  if(isMix){
+    gb.innerHTML=labels.map((lbl,i)=>{
+      const n=i+1;
+      return `<div class="grade-row">
+        <span class="gr-lbl">${lbl}</span>
+        <div class="mix-cell">
+          <span class="mix-lbl m">♂ ذكور</span>
+          <input type="number" id="g${n}m" placeholder="0" min="0" oninput="calcGrd()" style="width:52px;flex:none">
+          <span class="mix-sep">+</span>
+          <span class="mix-lbl f">♀ إناث</span>
+          <input type="number" id="g${n}f" placeholder="0" min="0" oninput="calcGrd()" style="width:52px;flex:none">
+        </div>
+        <div class="mix-row-tot">
+          <span class="gr-sf">=</span>
+          <input type="number" id="g${n}t" placeholder="0" readonly>
+          <span class="gr-sf">ط</span>
+        </div>
+      </div>`;
+    }).join('')+`
+    <div class="grade-row grade-total-row">
+      <span class="gr-lbl">المجموع الكلي</span>
+      <div class="mix-grand">
+        <div class="mg-item"><span class="mix-lbl m">♂</span><input type="number" id="gTotM" readonly placeholder="0"></div>
+        <div class="mg-item mix-sep">+</div>
+        <div class="mg-item"><span class="mix-lbl f">♀</span><input type="number" id="gTotF" readonly placeholder="0"></div>
+        <div class="mg-item mg-total"><span class="gr-sf">=</span><input type="number" id="gTot" readonly placeholder="0"><span class="gr-sf">طالب</span></div>
+      </div>
+    </div>`;
+  } else {
+    gb.innerHTML=labels.map((lbl,i)=>{
+      const n=i+1;
+      return `<div class="grade-row">
+        <span class="gr-lbl">${lbl}</span>
+        <input type="number" id="g${n}" placeholder="0" min="0" oninput="calcGrd()">
+        <span class="gr-sf">طالب</span>
+      </div>`;
+    }).join('')+`
+    <div class="grade-row grade-total-row">
+      <span class="gr-lbl">المجموع الكلي</span>
+      <input type="number" id="gTot" placeholder="—" readonly>
+      <span class="gr-sf">طالب</span>
+    </div>`;
+  }
+}
+
+function calcGrd(){
+  const cnt=getGrdCount();
+  const isMix=(RS.gender==='mix');
+  const v=id=>{const e=document.getElementById(id);return e?+e.value||0:0;};
+  if(isMix){
+    let totM=0,totF=0;
+    for(let n=1;n<=cnt;n++){
+      const t=v(`g${n}m`)+v(`g${n}f`);
+      const el=document.getElementById(`g${n}t`);
+      if(el)el.value=t||'';
+      totM+=v(`g${n}m`);totF+=v(`g${n}f`);
+    }
+    const et=document.getElementById('gTot'),em=document.getElementById('gTotM'),ef=document.getElementById('gTotF');
+    if(em)em.value=totM||'';
+    if(ef)ef.value=totF||'';
+    if(et)et.value=(totM+totF)||'';
+  } else {
+    let tot=0;
+    for(let n=1;n<=cnt;n++) tot+=v(`g${n}`);
+    const et=document.getElementById('gTot');
+    if(et)et.value=tot||'';
+  }
+}
+
+/* ══ ADD SCHOOL ════════════════════════════════════════ */
+function addSchool(){
+  const name=document.getElementById('sName').value.trim();
+  const type=document.getElementById('sType').value;
+  if(!name)return alert('الرجاء إدخال اسم المدرسة');
+  if(!type)return alert('الرجاء اختيار نوع المدرسة');
+  if(schools.find(s=>s.name===name))return alert('هذه المدرسة مسجلة مسبقاً');
+
+  const isGrd=(type!==''&&type!=='روضة');
+  const isMix=(RS.gender==='mix');
+  const v=id=>{const e=document.getElementById(id);return e?+e.value||0:0;};
+  const cnt=(GRD_CFG[type]||[]).length;
+
+  let grades={}, total=0;
+  if(isGrd && cnt>0){
+    if(isMix){
+      let totM=0,totF=0;
+      for(let n=1;n<=cnt;n++){
+        grades[`g${n}m`]=v(`g${n}m`);
+        grades[`g${n}f`]=v(`g${n}f`);
+        grades[`g${n}`]=v(`g${n}m`)+v(`g${n}f`);
+        totM+=grades[`g${n}m`]; totF+=grades[`g${n}f`];
+      }
+      grades.totM=totM; grades.totF=totF;
+      total=totM+totF;
+    } else {
+      for(let n=1;n<=cnt;n++) grades[`g${n}`]=v(`g${n}`);
+      total=Object.values(grades).reduce((s,x)=>s+x,0);
+    }
+  } else {
+    total=+document.getElementById('sTot').value||0;
+  }
+
+  schools.push({
+    id:Date.now(),name,type,
+    affil:getRLabel('affil'),gender:getRLabel('gender'),trained:getRLabel('trained'),
+    principal:document.getElementById('sPrincipal').value.trim(),
+    prPhone:document.getElementById('sPrPhone').value.trim(),
+    coord:document.getElementById('sCoord').value.trim(),
+    coPhone:document.getElementById('sCoPhone').value.trim(),
+    total,grades,isMix,
+  });
+
+  ['sName','sPrincipal','sPrPhone','sCoord','sCoPhone','sTot'].forEach(id=>{
+    const e=document.getElementById(id);if(e)e.value='';
+  });
+  document.getElementById('sType').value='';
+  document.getElementById('box-single').style.display='';
+  document.getElementById('box-grades').classList.remove('show');
+  document.getElementById('box-grades').innerHTML='';
+  ['rg-affil','rg-gender','rg-trained'].forEach(id=>{
+    document.getElementById(id).querySelectorAll('.rb').forEach((r,i)=>{r.classList.toggle('on',i===0);});
+  });
+  RS.affil='gov';RS.gender='mix';RS.trained='tyes';
+  renderSchools();updateStats();showTab('list');
+}
+function delSchool(id){
+  if(!confirm('حذف هذه المدرسة؟'))return;
+  schools=schools.filter(s=>s.id!==id);
+  renderSchools();updateStats();
+}
+
+/* ══ RENDER SCHOOLS ════════════════════════════════════ */
+const TPC={روضة:'b-ro',ابتدائية:'b-ab',متوسطة:'b-mt',اعدادية:'b-ed',ثانوية:'b-th'};
+const TPN={روضة:'روضة',ابتدائية:'ابتدائية',متوسطة:'متوسطة',اعدادية:'اعدادية',ثانوية:'ثانوية'};
+const AFC={'حكومي':'b-gov','أهلي':'b-prv'};
+const GNC={'مختلطة':'b-mix','بنين':'b-boy','بنات':'b-grl'};
+const TRC={'مدرب':'b-tyes','غير مدرب':'b-tno'};
+
+function renderSchools(){
+  const el=document.getElementById('schList');
+  const n=schools.length;
+  document.getElementById('sb-cnt').textContent=n;
+  document.getElementById('sch-cnt-lbl').textContent=n;
+  if(!n){el.innerHTML='<p style="font-size:13px;color:var(--mt);text-align:center;padding:20px">لا توجد مدارس مضافة</p>';syncSchoolSel();return;}
+
+  el.innerHTML=schools.map(s=>{
+    const isGrd=(s.type!=='روضة');
+    const isMix=(s.gender==='مختلطة');
+    const cnt=(GRD_CFG[s.type]||[]).length;
+    const NAMES=['الأول','الثاني','الثالث','الرابع','الخامس','السادس'];
+    let gHTML='';
+    if(isGrd && s.grades && cnt>0){
+      const g=s.grades;
+      const hasData=Array.from({length:cnt},(_,i)=>g[`g${i+1}`]||0).some(x=>x>0);
+      if(isMix && hasData){
+        gHTML=`<div class="grade-summary">
+          ${Array.from({length:cnt},(_,i)=>{const n=i+1;return (g[`g${n}`]||0)>0?`
+            <div class="gpill" style="background:#f8fafc;display:flex;gap:4px;align-items:center;">
+              <b style="color:var(--prd)">${NAMES[i]}:</b>
+              <span style="color:#1e40af">♂${g[`g${n}m`]||0}</span>
+              <span style="color:var(--mt)">+</span>
+              <span style="color:#9d174d">♀${g[`g${n}f`]||0}</span>
+              <span style="color:var(--mt)">=${g[`g${n}`]||0}</span>
+            </div>`:''}).join('')}
+          <div class="gpill tot">♂<b>${g.totM||0}</b> + ♀<b>${g.totF||0}</b> = <b>${s.total}</b> طالب</div>
+        </div>`;
+      } else if(!isMix && hasData){
+        gHTML=`<div class="grade-summary">
+          ${Array.from({length:cnt},(_,i)=>{const n=i+1;return g[`g${n}`]?`<div class="gpill">${NAMES[i]}: <b>${g[`g${n}`]}</b></div>`:''}).join('')}
+          <div class="gpill tot">المجموع: <b>${s.total}</b> طالب</div>
+        </div>`;
+      } else if(s.total){
+        gHTML=`<div class="grade-summary">
+          ${isMix?`<div class="gpill tot">♂<b>${g.totM||0}</b> + ♀<b>${g.totF||0}</b> = <b>${s.total}</b> طالب</div>`
+                 :`<div class="gpill tot">عدد الطلبة: <b>${s.total}</b> طالب</div>`}
+        </div>`;
+      }
+    } else if(s.total){
+      gHTML=`<div class="grade-summary"><div class="gpill tot">عدد الطلبة: <b>${s.total}</b> طالب</div></div>`;
+    }
+
+    const cHTML=(s.principal||s.coord)?`
+      <div class="sch-contacts">
+        ${s.principal?`<div class="ct-row"><span class="ct-ico">👤</span><span class="ct-lbl">المدير:</span><span class="ct-nm">${s.principal}</span>${s.prPhone?`<span class="ct-ph">${s.prPhone}</span>`:''}</div>`:''}
+        ${s.coord?`<div class="ct-row"><span class="ct-ico">🩺</span><span class="ct-lbl">المنسق:</span><span class="ct-nm">${s.coord}</span>${s.coPhone?`<span class="ct-ph">${s.coPhone}</span>`:''}</div>`:''}
+      </div>`:'';
+
+    return `<div class="sch-item">
+      <div class="sch-top">
+        <span class="sch-name">${s.name}</span>
+        <button class="ib del" onclick="delSchool(${s.id})" title="حذف">🗑</button>
+      </div>
+      <div class="badges">
+        <span class="badge ${TPC[s.type]||''}">${s.type}</span>
+        <span class="badge ${AFC[s.affil]||'b-gov'}">${s.affil}</span>
+        <span class="badge ${GNC[s.gender]||'b-mix'}">${s.gender}</span>
+        <span class="badge ${TRC[s.trained]||'b-tyes'}">${s.trained}</span>
+      </div>
+      ${cHTML}${gHTML}
+    </div>`;
+  }).join('');
+  syncSchoolSel();
+}
+
+function syncSchoolSel(){
+  const sel=document.getElementById('fSch');
+  if(!sel)return;
+  const cur=sel.value;
+  sel.innerHTML='<option value="">-- اختر المدرسة --</option>'+schools.map(s=>`<option value="${s.name}">${s.name}</option>`).join('');
+  sel.value=cur;
+}
+
+/* ══ TABLE ════════════════════════════════════════════ */
+const TC={روضة:'t-ro',ابتدائية:'t-ab',متوسطة:'t-mt',اعدادية:'t-ed',ثانوية:'t-th'};
+function renderTable(){
+  const q=document.getElementById('searchQ').value.toLowerCase();
+  const f=records.filter(r=>r.studentName.toLowerCase().includes(q)||r.school.toLowerCase().includes(q)||r.diagnosis.toLowerCase().includes(q)||r.doctor.toLowerCase().includes(q));
+  const body=document.getElementById('tbody');
+  if(!f.length){
+    body.innerHTML=`<tr><td colspan="8"><div class="empty"><div class="ei">📭</div><p>${q?'لا توجد نتائج مطابقة':'لا توجد سجلات. ابدأ بإضافة مراجع جديد.'}</p></div></td></tr>`;
+    document.getElementById('tblCnt').textContent='لا توجد سجلات';return;
+  }
+  body.innerHTML=f.map((r,i)=>`
+    <tr class="ranim">
+      <td><span class="seq-b">${i+1}</span></td>
+      <td style="font-weight:700;text-align:right">${r.studentName}</td>
+      <td style="text-align:right;font-size:12.5px">${r.school}</td>
+      <td><span class="type-b ${TC[r.schoolType]||'t-df'}">${r.schoolType||'—'}</span></td>
+      <td><div class="ic"><select onchange="updF(${r.id},'diagnosis',this.value)">${bOpts('diag',r.diagnosis)}</select></div></td>
+      <td><div class="ic"><select onchange="updF(${r.id},'treatment',this.value)">${bOpts('treat',r.treatment)}</select></div></td>
+      <td><div class="ic"><select onchange="updF(${r.id},'doctor',this.value)">${bOpts('doc',r.doctor)}</select></div></td>
+      <td><div class="acts">
+        <button class="ab ed" onclick="openEdit(${r.id})">✏️</button>
+        <button class="ab dl" onclick="delRec(${r.id})">🗑</button>
+      </div></td>
+    </tr>`).join('');
+  document.getElementById('tblCnt').textContent=`عدد السجلات: ${f.length}`;
+  updateStats();
+}
+function bOpts(type,cur){
+  const l=[...opts[type]];if(cur&&!l.includes(cur))l.unshift(cur);
+  return l.map(o=>`<option value="${o}" ${o===cur?'selected':''}>${o}</option>`).join('');
+}
+function updF(id,field,val){const r=records.find(x=>x.id===id);if(r){r[field]=val;updateStats();}}
+function delRec(id){if(!confirm('حذف هذا السجل؟'))return;records=records.filter(r=>r.id!==id);renderTable();}
+
+/* ══ STATS ════════════════════════════════════════════ */
+function updateStats(){
+  document.getElementById('stTot').textContent=records.length;
+  document.getElementById('stSch').textContent=schools.length;
+  document.getElementById('stDoc').textContent=new Set(records.map(r=>r.doctor).filter(Boolean)).size;
+  document.getElementById('stStd').textContent=schools.reduce((s,x)=>s+(x.total||0),0).toLocaleString('ar-IQ');
+}
+
+/* ══ MODAL ════════════════════════════════════════════ */
+function openAdd(){
+  editId=null;
+  document.getElementById('mTitle').textContent='➕ إضافة مراجع جديد';
+  ['fName','fSch','fType','fDiag','fTreat','fDoc','fNotes'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});
+  document.getElementById('fDate').value=new Date().toISOString().split('T')[0];
+  syncSchoolSel();
+  document.getElementById('mOv').classList.add('on');
+}
+function openEdit(id){
+  editId=id;const r=records.find(x=>x.id===id);
+  document.getElementById('mTitle').textContent='✏️ تعديل سجل المراجع';
+  syncSchoolSel();
+  document.getElementById('fName').value=r.studentName;
+  document.getElementById('fSch').value=r.school;
+  document.getElementById('fType').value=r.schoolType;
+  document.getElementById('fDiag').value=r.diagnosis;
+  document.getElementById('fTreat').value=r.treatment;
+  document.getElementById('fDoc').value=r.doctor;
+  document.getElementById('fNotes').value=r.notes||'';
+  document.getElementById('fDate').value=r.date||'';
+  document.getElementById('mOv').classList.add('on');
+}
+function closeM(){document.getElementById('mOv').classList.remove('on');closeAllC();}
+function closeOut(e){if(e.target===document.getElementById('mOv'))closeM();}
+
+function autoType(){
+  const s=schools.find(x=>x.name===document.getElementById('fSch').value);
+  document.getElementById('fType').value=s?s.type:'';
+}
+function saveRec(){
+  const sName=document.getElementById('fName').value.trim();
+  const sch=document.getElementById('fSch').value;
+  const sType=document.getElementById('fType').value;
+  const diag=document.getElementById('fDiag').value.trim();
+  const treat=document.getElementById('fTreat').value.trim();
+  const doc=document.getElementById('fDoc').value.trim();
+  const notes=document.getElementById('fNotes').value.trim();
+  const date=document.getElementById('fDate').value;
+  if(!sName)return alert('الرجاء إدخال اسم الطالب');
+  if(!sch)return alert('الرجاء اختيار المدرسة');
+  if(!diag)return alert('الرجاء إدخال التشخيص');
+  if(!treat)return alert('الرجاء إدخال العلاج');
+  if(!doc)return alert('الرجاء إدخال الطبيب المعالج');
+  if(!date)return alert('الرجاء تحديد تاريخ المراجعة');
+  [{k:'diag',v:diag},{k:'treat',v:treat},{k:'doc',v:doc}].forEach(({k,v})=>{if(v&&!opts[k].includes(v))opts[k].push(v);});
+  if(editId!==null){const r=records.find(x=>x.id===editId);Object.assign(r,{studentName:sName,school:sch,schoolType:sType,diagnosis:diag,treatment:treat,doctor:doc,notes,date});}
+  else records.push({id:nid++,studentName:sName,school:sch,schoolType:sType,diagnosis:diag,treatment:treat,doctor:doc,notes,date});
+  closeM();renderTable();
+}
+
+/* ══ COMBO ════════════════════════════════════════════ */
+const CFM={diag:'fDiag',treat:'fTreat',doc:'fDoc'};
+function openC(t){if(curDD&&curDD!==t)closeAllC();curDD=t;renderCD(t);document.getElementById('cd-'+t).classList.add('on');}
+function togC(t){document.getElementById('cd-'+t).classList.contains('on')?closeAllC():openC(t);}
+function closeAllC(){document.querySelectorAll('.cd').forEach(d=>d.classList.remove('on'));curDD=null;}
+function filtC(t){openC(t);}
+function renderCD(t){
+  const inp=document.getElementById(CFM[t]);
+  const q=inp?inp.value.toLowerCase():'';
+  const dd=document.getElementById('cd-'+t);
+  const l=opts[t].filter(o=>o.toLowerCase().includes(q));
+  dd.innerHTML=l.map(o=>`<div class="co" onclick="pickC('${t}','${o.replace(/'/g,"&#39;")}')"><span>${o}</span><button class="ro" onclick="remO(event,'${t}','${o.replace(/'/g,"&#39;")}')">✕</button></div>`).join('')+
+    `<div class="cn" onclick="addO('${t}')">＋ إضافة "${inp?inp.value:''}..."</div>`;
+}
+function pickC(t,v){document.getElementById(CFM[t]).value=v;closeAllC();}
+function addO(t){const v=document.getElementById(CFM[t]).value.trim();if(!v)return;if(!opts[t].includes(v))opts[t].push(v);closeAllC();}
+function remO(e,t,v){e.stopPropagation();if(!confirm(`حذف "${v}"؟`))return;opts[t]=opts[t].filter(o=>o!==v);renderCD(t);}
+document.addEventListener('click',e=>{if(!e.target.closest('.cw'))closeAllC();});
+
+/* ══ STATISTICS ══════════════════════════════════════ */
+const BAR_COLORS=['#0d6e8a','#00c9a7','#f59e0b','#8b5cf6','#ec4899','#10b981','#ef4444','#3b82f6','#f97316','#06b6d4','#84cc16','#e11d48'];
+
+function openStats(){
+  // populate school name filter
+  const sel=document.getElementById('stSchName');
+  sel.innerHTML='<option value="">الكل</option>'+schools.map(s=>`<option>${s.name}</option>`).join('');
+  // default date range: earliest record → today
+  const dates=records.map(r=>r.date).filter(Boolean).sort();
+  if(dates.length){
+    document.getElementById('stFrom').value=dates[0];
+    document.getElementById('stTo').value=dates[dates.length-1];
+  } else {
+    const now=new Date().toISOString().split('T')[0];
+    document.getElementById('stFrom').value='';
+    document.getElementById('stTo').value=now;
+  }
+  document.getElementById('stOv').classList.add('on');
+  renderStats();
+}
+function closeSt(){document.getElementById('stOv').classList.remove('on');}
+function closeStOut(e){if(e.target===document.getElementById('stOv'))closeSt();}
+function resetStFilter(){
+  document.getElementById('stFrom').value='';
+  document.getElementById('stTo').value='';
+  document.getElementById('stSchType').value='';
+  document.getElementById('stSchName').value='';
+  renderStats();
+}
+
+function getFilteredRecs(){
+  const from=document.getElementById('stFrom').value;
+  const to=document.getElementById('stTo').value;
+  const stype=document.getElementById('stSchType').value;
+  const sname=document.getElementById('stSchName').value;
+  return records.filter(r=>{
+    if(from && r.date && r.date<from) return false;
+    if(to   && r.date && r.date>to)   return false;
+    if(stype && r.schoolType!==stype) return false;
+    if(sname && r.school!==sname)     return false;
+    return true;
+  });
+}
+
+function countBy(arr,key){
+  const map={};
+  arr.forEach(r=>{const v=r[key]||'غير محدد';map[v]=(map[v]||0)+1;});
+  return Object.entries(map).sort((a,b)=>b[1]-a[1]);
+}
+
+function renderBarChart(containerId,entries,maxTop=8){
+  const el=document.getElementById(containerId);
+  if(!entries.length){el.innerHTML=`<div class="no-data">📭 لا توجد بيانات في النطاق المحدد</div>`;return;}
+  const top=entries.slice(0,maxTop);
+  const maxVal=top[0][1];
+  el.innerHTML=top.map(([lbl,cnt],i)=>{
+    const pct=Math.round(cnt/maxVal*100);
+    const color=BAR_COLORS[i%BAR_COLORS.length];
+    return `<div class="bar-item">
+      <span class="bi-lbl" title="${lbl}">${lbl}</span>
+      <div class="bi-track">
+        <div class="bi-fill" style="width:${pct}%;background:${color}">
+          <span>${cnt}</span>
+        </div>
+      </div>
+      <span class="bi-count">${cnt}</span>
+    </div>`;
+  }).join('');
+}
+
+function renderMonthlyChart(recs){
+  const el=document.getElementById('ch-monthly');
+  if(!recs.length){el.innerHTML=`<div class="no-data">📭 لا توجد بيانات</div>`;return;}
+  const from=document.getElementById('stFrom').value;
+  const to=document.getElementById('stTo').value;
+
+  // build month buckets between from–to
+  const map={};
+  recs.forEach(r=>{
+    if(!r.date)return;
+    const m=r.date.substring(0,7); // YYYY-MM
+    map[m]=(map[m]||0)+1;
+  });
+
+  let months=Object.keys(map).sort();
+  if(from) months=months.filter(m=>m>=from.substring(0,7));
+  if(to)   months=months.filter(m=>m<=to.substring(0,7));
+  // fill missing months
+  if(months.length>=2){
+    const filled=[];
+    let cur=new Date(months[0]+'-01');
+    const end=new Date(months[months.length-1]+'-01');
+    while(cur<=end){
+      const key=cur.toISOString().substring(0,7);
+      filled.push(key);
+      cur.setMonth(cur.getMonth()+1);
+    }
+    months=filled;
+  }
+
+  const maxV=Math.max(...months.map(m=>map[m]||0),1);
+  const arMonths={
+    '01':'يناير','02':'فبراير','03':'مارس','04':'أبريل','05':'مايو','06':'يونيو',
+    '07':'يوليو','08':'أغسطس','09':'سبتمبر','10':'أكتوبر','11':'نوفمبر','12':'ديسمبر'
+  };
+
+  el.innerHTML=months.map((m,i)=>{
+    const cnt=map[m]||0;
+    const h=Math.max(Math.round(cnt/maxV*100),cnt>0?4:2);
+    const parts=m.split('-');
+    const lbl=(arMonths[parts[1]]||parts[1])+' '+parts[0].substring(2);
+    const color=BAR_COLORS[i%BAR_COLORS.length];
+    return `<div class="lc-bar-wrap">
+      <div class="lc-bar" style="height:${h}px;background:${color}" data-tip="${cnt} مراجع - ${lbl}"></div>
+      <div class="lc-lbl">${lbl}</div>
+    </div>`;
+  }).join('');
+}
+
+function renderStats(){
+  const recs=getFilteredRecs();
+  // summary
+  document.getElementById('sp1').textContent=recs.length;
+  document.getElementById('sp2').textContent=new Set(recs.map(r=>r.diagnosis)).size;
+  document.getElementById('sp3').textContent=new Set(recs.map(r=>r.school)).size;
+  document.getElementById('sp4').textContent=new Set(recs.map(r=>r.doctor)).size;
+  // charts
+  renderBarChart('ch-diag',  countBy(recs,'diagnosis'),8);
+  renderBarChart('ch-type',  countBy(recs,'schoolType'),6);
+  renderBarChart('ch-doc',   countBy(recs,'doctor'),6);
+  renderBarChart('ch-treat', countBy(recs,'treatment'),8);
+  renderMonthlyChart(recs);
+}
+
+
+function showTab(id){
+  document.getElementById('tab-btn-add').classList.toggle('on',id==='add');
+  document.getElementById('tab-btn-list').classList.toggle('on',id==='list');
+  document.getElementById('tab-add').classList.toggle('on',id==='add');
+  document.getElementById('tab-list').classList.toggle('on',id==='list');
+}
+function toggleSB(){document.getElementById('sb').classList.toggle('off');}
+
+/* ══ EXPORT ══════════════════════════════════════════ */
+function exportCSV(){
+  const h=['التسلسل','اسم الطالب','المدرسة','نوع المدرسة','التشخيص','العلاج','الطبيب المعالج','ملاحظات'];
+  const rows=records.map((r,i)=>[i+1,r.studentName,r.school,r.schoolType,r.diagnosis,r.treatment,r.doctor,r.notes]);
+  const csv='\uFEFF'+[h,...rows].map(r=>r.join(',')).join('\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));
+  a.download='school_health_records.csv';a.click();
+}
+
+/* ══ INIT ════════════════════════════════════════════ */
+renderSchools();renderTable();updateStats();
+</script>
+</body>
+</html>
